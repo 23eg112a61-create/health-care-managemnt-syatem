@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+/* App-wide defaults */
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: #000;
+  color: rgb(226 232 240);
+  font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial,
+    "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+/* Smoother scrolling + focus rings */
+:where(button, a, input, select, textarea) {
+  outline: none;
+}
+
+/* Subtle neon selection */
+::selection {
+  background: rgba(168, 85, 247, 0.35);
+  color: rgb(255 255 255);
+}
+
+/* Nice thin scrollbars (Chromium/Edge) */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.35);
+  border-radius: 999px;
+  border: 2px solid rgba(0, 0, 0, 0.5);
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 85, 247, 0.55);
+}
+
