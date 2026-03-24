@@ -4,22 +4,23 @@ export default function Card({ title, icon: Icon, actions, children, className }
   return (
     <div
       className={clsx(
-        'relative rounded-2xl border border-neon-500/30 bg-ink-900/50 p-5 shadow-[0_0_0_1px_rgba(168,85,247,.12),0_20px_60px_rgba(0,0,0,.55)] backdrop-blur',
-        'transition hover:border-neon-400/45 hover:shadow-neon',
+        'app-card relative overflow-hidden rounded-2xl border border-sky-200/90 bg-white/94 p-5 shadow-[0_2px_8px_rgba(2,6,23,.08),0_16px_34px_rgba(14,116,144,.15)] backdrop-blur',
+        'transition hover:-translate-y-0.5 hover:border-cyan-300 hover:shadow-[0_2px_10px_rgba(2,6,23,.1),0_20px_40px_rgba(6,182,212,.22)]',
         className,
       )}
     >
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-cyan-400 via-sky-500 to-indigo-500" />
       {(title || actions) && (
         <div className="mb-4 flex items-center justify-between gap-4">
           <div className="flex min-w-0 items-center gap-3">
             {Icon ? (
-              <span className="grid h-10 w-10 place-items-center rounded-xl border border-neon-500/30 bg-black/30 text-neon-300 shadow-neon-soft">
+              <span className="grid h-10 w-10 place-items-center rounded-xl border border-cyan-200 bg-cyan-50 text-cyan-700 shadow-sm">
                 <Icon size={18} />
               </span>
             ) : null}
             {title ? (
               <div className="min-w-0">
-                <div className="truncate text-base font-semibold text-slate-100">{title}</div>
+                <div className="truncate text-base font-semibold text-slate-800">{title}</div>
               </div>
             ) : null}
           </div>

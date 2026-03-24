@@ -17,7 +17,7 @@ import { useAuth } from '../context/useAuth'
 const linkBase =
   'flex items-center gap-2 rounded-xl px-3 py-2 text-sm transition border border-transparent'
 
-function SideLink({ to, icon: IconComp, children, end }) {
+function SideLink({ to, icon: IconComp, children, end, tone }) {
   return (
     <NavLink
       to={to}
@@ -26,12 +26,12 @@ function SideLink({ to, icon: IconComp, children, end }) {
         clsx(
           linkBase,
           isActive
-            ? 'border-neon-500/35 bg-ink-900/60 text-slate-100 shadow-neon-soft'
-            : 'text-slate-300 hover:border-neon-500/25 hover:bg-white/5 hover:text-slate-100',
+            ? tone.active
+            : tone.idle,
         )
       }
     >
-      <IconComp size={16} className="text-neon-300" />
+      <IconComp size={16} className={tone.icon} />
       <span className="truncate">{children}</span>
     </NavLink>
   )
@@ -39,6 +39,38 @@ function SideLink({ to, icon: IconComp, children, end }) {
 
 export default function Sidebar() {
   const { role } = useAuth()
+  const tone =
+    role === ROLES.doctor
+      ? {
+          active: 'border-blue-300 bg-blue-100 text-blue-900 shadow-sm',
+          idle: 'text-slate-700 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-900',
+          icon: 'text-blue-700',
+          badge: 'border-blue-200 bg-blue-50 text-blue-700',
+          aside: 'border-blue-100 from-white/92 to-blue-50/70',
+        }
+      : role === ROLES.patient
+        ? {
+            active: 'border-emerald-300 bg-emerald-100 text-emerald-900 shadow-sm',
+            idle: 'text-slate-700 hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-900',
+            icon: 'text-emerald-700',
+            badge: 'border-emerald-200 bg-emerald-50 text-emerald-700',
+            aside: 'border-emerald-100 from-white/92 to-emerald-50/70',
+          }
+        : role === ROLES.receptionist
+          ? {
+              active: 'border-amber-300 bg-amber-100 text-amber-900 shadow-sm',
+              idle: 'text-slate-700 hover:border-amber-200 hover:bg-amber-50 hover:text-amber-900',
+              icon: 'text-amber-700',
+              badge: 'border-amber-200 bg-amber-50 text-amber-700',
+              aside: 'border-amber-100 from-white/92 to-amber-50/70',
+            }
+          : {
+              active: 'border-violet-300 bg-violet-100 text-violet-900 shadow-sm',
+              idle: 'text-slate-700 hover:border-violet-200 hover:bg-violet-50 hover:text-violet-900',
+              icon: 'text-violet-700',
+              badge: 'border-violet-200 bg-violet-50 text-violet-700',
+              aside: 'border-violet-100 from-white/92 to-violet-50/70',
+            }
 
   const links =
     role === ROLES.patient
@@ -76,21 +108,23 @@ export default function Sidebar() {
   const finalLinks = role === ROLES.receptionist ? receptionistLinks : links
 
   return (
-    <aside className="w-full border-b border-white/5 bg-black/35 backdrop-blur md:h-[calc(100vh-4rem)] md:w-72 md:border-b-0 md:border-r">
+    <aside
+      className={`w-full border-b bg-gradient-to-b backdrop-blur md:h-[calc(100vh-4rem)] md:w-72 md:border-b-0 md:border-r ${tone.aside}`}
+    >
       <div className="p-4">
         <div className="mb-3 flex items-center gap-2">
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-neon-500/30 bg-ink-900/60 text-neon-300 shadow-neon-soft">
+          <span className={`inline-flex h-10 w-10 items-center justify-center rounded-2xl border shadow-sm ${tone.badge}`}>
             <Activity size={18} />
           </span>
           <div className="min-w-0">
-            <div className="truncate text-sm font-semibold text-slate-100">NeonCare HMS</div>
-            <div className="truncate text-xs text-slate-400">Role workspace</div>
+            <div className="truncate text-sm font-semibold text-slate-800">NeonCare HMS</div>
+            <div className="truncate text-xs text-slate-500">Role workspace</div>
           </div>
         </div>
 
         <nav className="grid grid-cols-2 gap-2 md:grid-cols-1">
           {finalLinks.map((l) => (
-            <SideLink key={l.to} to={l.to} icon={l.icon} end={l.end}>
+            <SideLink key={l.to} to={l.to} icon={l.icon} end={l.end} tone={tone}>
               {l.label}
             </SideLink>
           ))}

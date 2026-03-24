@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+/* App-wide defaults */
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: radial-gradient(circle at top, #172554 0%, #0b1020 45%, #05070f 100%);
+  color: rgb(226 232 240);
+  font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial,
+    "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+/* Auth and landing colorful healthcare backgrounds */
+.bg-healthcare-auth {
+  background-image:
+    linear-gradient(rgba(2, 6, 23, 0.88), rgba(2, 6, 23, 0.9)),
+    url("../assets/images/auth-bg.webp");
+  background-size: cover;
+  background-position: center;
+}
+
+.bg-healthcare-portal {
+  background-image:
+    linear-gradient(rgba(3, 7, 18, 0.82), rgba(3, 7, 18, 0.88)),
+    url("../assets/images/portal-bg.webp");
+  background-size: cover;
+  background-position: center;
+}
+
+.bg-healthcare-dashboard {
+  background-image:
+    linear-gradient(rgba(248, 252, 255, 0.74), rgba(248, 252, 255, 0.82)),
+    url("../assets/images/dashboard-bg.webp");
+  background-size: cover;
+  background-position: center top;
+}
+
+.dashboard-theme .text-slate-100 {
+  color: rgb(15 23 42) !important;
+}
+.dashboard-theme .text-slate-200 {
+  color: rgb(30 41 59) !important;
+}
+.dashboard-theme .text-slate-300 {
+  color: rgb(51 65 85) !important;
+}
+.dashboard-theme .text-slate-400 {
+  color: rgb(51 65 85) !important;
+}
+
+.dashboard-theme input,
+.dashboard-theme select,
+.dashboard-theme textarea {
+  background: rgba(255, 255, 255, 0.95) !important;
+  color: rgb(30 41 59) !important;
+  border-color: rgb(186 230 253 / 0.9) !important;
+}
+
+.dashboard-theme input::placeholder,
+.dashboard-theme textarea::placeholder {
+  color: rgb(100 116 139) !important;
+}
+
+.dashboard-theme button {
+  border-color: rgb(186 230 253 / 0.95);
+}
+
+.dashboard-theme button:not(:disabled) {
+  background: linear-gradient(180deg, rgba(236, 254, 255, 0.95), rgba(224, 242, 254, 0.95));
+  color: rgb(12 74 110) !important;
+}
+
+.dashboard-theme button:not(:disabled):hover {
+  background: linear-gradient(180deg, rgba(220, 252, 255, 1), rgba(207, 250, 254, 1));
+}
+
+/* Role-based dashboard accents */
+.dashboard-role-doctor .app-card > div:first-child {
+  background: linear-gradient(90deg, #3b82f6, #38bdf8, #2563eb);
+}
+.dashboard-role-patient .app-card > div:first-child {
+  background: linear-gradient(90deg, #22c55e, #10b981, #16a34a);
+}
+.dashboard-role-admin .app-card > div:first-child {
+  background: linear-gradient(90deg, #8b5cf6, #a855f7, #7c3aed);
+}
+.dashboard-role-receptionist .app-card > div:first-child {
+  background: linear-gradient(90deg, #f59e0b, #fb923c, #ea580c);
+}
+
+.dashboard-role-doctor .role-glow-one {
+  background: rgb(147 197 253 / 0.35);
+}
+.dashboard-role-doctor .role-glow-two {
+  background: rgb(125 211 252 / 0.3);
+}
+.dashboard-role-patient .role-glow-one {
+  background: rgb(110 231 183 / 0.35);
+}
+.dashboard-role-patient .role-glow-two {
+  background: rgb(134 239 172 / 0.3);
+}
+.dashboard-role-admin .role-glow-one {
+  background: rgb(196 181 253 / 0.35);
+}
+.dashboard-role-admin .role-glow-two {
+  background: rgb(216 180 254 / 0.3);
+}
+.dashboard-role-receptionist .role-glow-one {
+  background: rgb(253 230 138 / 0.36);
+}
+.dashboard-role-receptionist .role-glow-two {
+  background: rgb(254 215 170 / 0.3);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.6s ease-out forwards;
+}
+
+/* Smoother scrolling + focus rings */
+:where(button, a, input, select, textarea) {
+  outline: none;
+}
+
+/* Subtle neon selection */
+::selection {
+  background: rgba(168, 85, 247, 0.35);
+  color: rgb(255 255 255);
+}
+
+/* Nice thin scrollbars (Chromium/Edge) */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.35);
+  border-radius: 999px;
+  border: 2px solid rgba(0, 0, 0, 0.5);
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 85, 247, 0.55);
+}
+
